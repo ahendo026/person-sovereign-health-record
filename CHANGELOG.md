@@ -2,6 +2,10 @@
 
 All notable changes to the Person-Sovereign Health Record Architecture. The document history inside the specification is the authoritative record; this file mirrors it.
 
+## v0.25
+
+Folder 15-life-context also holds two kinds of content that clinics record as social history and that exports now carry: the status of tobacco, alcohol, and other substance use, and sexual orientation and gender identity. Both file behind the life context boundary (Section 2.7). A record from a substance use disorder treatment program still files in its domain folders behind the boundary federal law requires (Section 4.3). The folder's description in Section 2 and Appendix B widens to match, and Appendix C indexes alcohol use, drug use, gender identity, sexual orientation, smoking and tobacco use, and social history. Built on v0.24 of November 17, 2026.
+
 ## v0.24
 
 The reproductive health boundary now covers procedures. Folder 07-procedures gains a subfolder reproductive/ for reproductive health procedures, held behind the same boundary as the other four places: a permission that names reproductive health opens all five, and no broad grant opens any of them. Section 6 adds the rule for a person asking a model about their own record: entries behind a sharing boundary are left out unless the person turns them on for that conversation, clears a warning that says where the question will be processed, and the action is written to the access history. Section 2, Section 6, Appendix B, and Appendix C state the rules. Built on v0.23 of November 5, 2026.

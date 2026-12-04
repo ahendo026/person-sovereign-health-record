@@ -1,8 +1,8 @@
 # Person-Sovereign Health Record Architecture
 
-**Specification v0.24 (Public Release Candidate)**  
+**Specification v0.25 (Public Release Candidate)**  
 First implementation: SHIRLe Health / HealthDigits  
-Precision Health Ventures, November 17, 2026  
+Precision Health Ventures, December 3, 2026  
 License: CC BY 4.0 (specification text). Patent pending.
 
 ## Table of Contents
@@ -63,6 +63,8 @@ License: CC BY 4.0 (specification text). Patent pending.
 This specification is organized in four parts. Part I (Sections 1 to 3) describes the record itself: what it is, how it is organized, and how information gets into it, including the complete medical record exports (EHI exports) that federal law entitles every person to and that this architecture is built to receive. Part II (Sections 4 and 5) covers control and protection: who can see what, and how the record is protected wherever it lives. Part III (Sections 6 and 7) covers intelligence: how any AI can work with the record and what the AI is allowed to do on its own. Part IV (Sections 8 and 9) places the architecture in its program and federal context and names what is deliberately deferred. Appendices define terms, show the record at a glance, and index where things go.
 
 **Document history:**
+
+v0.25: Folder 15-life-context also holds two kinds of content that clinics record as social history and that exports now carry: the status of tobacco, alcohol, and other substance use, and sexual orientation and gender identity. Both file behind the life context boundary (Section 2.7). A record from a substance use disorder treatment program still files in its domain folders behind the boundary federal law requires (Section 4.3). The folder's description in Section 2 and Appendix B widens to match, and Appendix C indexes alcohol use, drug use, gender identity, sexual orientation, smoking and tobacco use, and social history. Built on v0.24 of November 17, 2026.
 
 v0.24: The reproductive health boundary now covers procedures. Folder 07-procedures gains a subfolder reproductive/ for reproductive health procedures, held behind the same boundary as the other four places: a permission that names reproductive health opens all five, and no broad grant opens any of them. Section 6 adds the rule for a person asking a model about their own record: entries behind a sharing boundary are left out unless the person turns them on for that conversation, clears a warning that says where the question will be processed, and the action is written to the access history. Section 2, Section 6, Appendix B, and Appendix C state the rules. Built on v0.23 of November 5, 2026.
 
@@ -171,7 +173,9 @@ health-record/
  organ donor status, legacy instructions
  14-family-history/ health history of your relatives
  15-life-context/ housing, food, transportation, work, and
- support: the conditions your health lives in
+ support; tobacco, alcohol, and other substance use;
+ sexual orientation and gender identity: the conditions
+ your health lives in
  16-omics/ DNA and other molecular profiles
  17-vision-hearing-dental/ eyes, ears, and teeth: the records
  that live outside medical systems
@@ -247,6 +251,8 @@ Health does not happen only in clinics; by most estimates, well over 80 percent 
 It also gets its own sharing boundary, because this is among the most personal content a record can hold and among the most consequential to share: the same fact that helps a care team arrange transportation or food support could harm the person in other hands. Life context is therefore a permanent candidate for the strictest protections you can set: locked to suggestion-only for AI filing (Section 7.3), excluded from every export by default, and shareable only through a permission that names it explicitly. When a clinic’s screening questionnaire arrives in an export, its answers file here, behind this boundary, not into the general record.
 
 Federal health policy is moving the same direction. The national data standard that governs what EHI exports contain (USCDI) now includes social determinants elements, so screening answers increasingly arrive in exports and route here automatically. Clinicians record these needs with dedicated diagnosis codes (the ICD-10-CM Z55 through Z65 range), which the record keeps like any other code. And CMS programs increasingly require or reward screening for health-related social needs, which means this folder will fill whether or not a person ever types a word into it. The boundary exists precisely because the inflow is now routine.
+
+Folder 15 also holds two kinds of content that clinics record as social history and that USCDI now carries in exports: the status of tobacco, alcohol, and other substance use, and sexual orientation and gender identity. They file here, behind the same boundary, because they are as personal and as consequential to share as the rest of life context. A conforming implementation MUST file them in folder 15 and hold them behind its boundary. A record from a substance use disorder treatment program is different: it files in its normal domain folders behind the boundary federal law requires (Section 4.3).
 
 ### 2.8 DNA and Other Molecular Profiles
 
@@ -722,7 +728,7 @@ The complete folder organization in one table. Every folder is described in Part
 | 12-journal | Your own diary entries and notes, in your words, yours alone to edit |
 | 13-directives | Advance directives, healthcare power of attorney, guardianship papers, your wishes |
 | 14-family-history | Health history of your relatives |
-| 15-life-context | Housing, food, transportation, work, support: the conditions your health lives in (strictest boundary) |
+| 15-life-context | Housing, food, transportation, work, support; tobacco, alcohol, and other substance use; sexual orientation and gender identity: the conditions your health lives in (strictest boundary) |
 | 16-omics | DNA, microbiome, and other molecular profiles (own permanent boundary) |
 | 17-vision-hearing-dental | Eyes, ears, and teeth: the records that live outside medical systems |
 | 18-education-support | School and developmental support records: IEPs, EHCPs, 504 plans, assessments |
@@ -740,6 +746,7 @@ An alphabetical guide to where common content lives in the record. Folder number
 - Advance directive: 13-directives.
 - AI model selection (which model serves which task): not a filed document: a recorded setting in the routing map in _environment, changed only by the person’s recorded decision (Section 2.17).
 - After Visit Summary (AVS): 09-documents (original), with extracted entries fanning out by domain.
+- Alcohol use status: 15-life-context, behind its boundary (Section 2.7).
 - Allergy: 03-conditions.
 - Ambulance and emergency transport record: 08-encounters; bill to 11-financial.
 - Appointment, upcoming: 10-care-plans (expected next).
@@ -767,6 +774,7 @@ An alphabetical guide to where common content lives in the record. Folder number
 - Discharge instructions: 09-documents (original); follow-ups to 10-care-plans as tasks (Section 2.16).
 - Disclosure proof (proof of eligibility or status): not a filed document: a signed, person-approved statement issued through a request, recorded in the access history (Section 5.5).
 - DNA or genetic test result: 16-omics.
+- Drug use status (not a treatment program record): 15-life-context, behind its boundary (Section 2.7).
 - Emergency summary: not a folder: a view compiled on demand under its own access rule (Section 4.1).
 - Explanation of benefits (EOB): 11-financial; cost links feed the condition view.
 - Eyeglass prescription: 17-vision-hearing-dental.
@@ -774,6 +782,7 @@ An alphabetical guide to where common content lives in the record. Folder number
 - Family member’s health history: 14-family-history.
 - Fitness and workout data: 19-lifestyle when self-directed; 06-results/device-readings when a clinician ordered or reads it (Section 2.15).
 - Food or nutrition log: 19-lifestyle (events; from app screens or entry).
+- Gender identity: 15-life-context, behind its boundary (Section 2.7).
 - Guardianship, adult: 13-directives (the papers); the authority itself is a permission (Section 4).
 - Hearing aid records and settings: 17-vision-hearing-dental; the device also listed with implanted devices (Section 2.4).
 - Home test result (over the counter): 06-results/labs, marked person-entered or device-read.
@@ -817,7 +826,10 @@ An alphabetical guide to where common content lives in the record. Folder number
 - School liaison correspondence: 18-education-support.
 - School therapy plan and progress: 18-education-support.
 - Screenshot of a health app: 09-documents (image); decomposed per Section 2.6.
+- Sexual orientation: 15-life-context, behind its boundary (Section 2.7).
 - Sleep data: 19-lifestyle when self-tracked; 09-documents and 06-results for a clinical sleep study.
+- Smoking and tobacco use status: 15-life-context, behind its boundary (Section 2.7).
+- Social history (a clinic's entries about habits, identity, or social needs): 15-life-context, behind its boundary (Section 2.7).
 - Social needs screening (housing, food, transportation): 15-life-context, behind its boundary.
 - Substance use disorder treatment record: files in its normal domain folders but is held behind the legally required boundary (Section 4.3).
 - Supplement or vitamin: 04-medications (kept separate from prescriptions).
