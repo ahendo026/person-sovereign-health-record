@@ -4,7 +4,7 @@ All notable changes to the Person-Sovereign Health Record Architecture. The docu
 
 ## v0.26
 
-The reproductive health boundary also holds ovarian dysfunction, the group of conditions that includes polycystic ovary syndrome, with the medications, procedures, and visits recorded for it. They file in the reproductive/ subfolder of 03-conditions, 04-medications, 07-procedures, and 08-encounters, behind the same boundary; Section 2 and Appendix C name it. No folder is added. Built on v0.25 of December 3, 2026.
+The reproductive health boundary also holds ovarian dysfunction, the group of conditions that includes polycystic ovary syndrome, with the medications, procedures, and visits recorded for it. They file in the reproductive/ subfolder of 03-conditions, 04-medications, 07-procedures, and 08-encounters, behind the same boundary; Section 2 and Appendix C name it. No folder is added. An entry whose source gave it no date is now filed rather than left out, for seven kinds of entry: visits, conditions, medication orders, immunizations, procedures, allergies, and care teams. No date the source did not give is put on it: its event-time element is marked with FHIR's own statement that the date is not known, every view says "date not given" where its date would be, and it is never placed on a calendar, a trend, or an answer about a range of dates (Section 2.5). Its file is grouped in a folder named undated (Section 2.18), and the import's report counts these entries apart from the entries it leaves out (Section 3.1). Built on v0.25 of December 3, 2026.
 
 ## v0.25
 
