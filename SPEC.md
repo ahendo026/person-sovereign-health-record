@@ -30,6 +30,7 @@ License: CC BY 4.0 (specification text). Patent pending.
     - 2.16 Before the Visit: Tasks, Repeats, and What to Bring
     - 2.17 The Environment Folder: How This Copy Is Set Up
     - 2.18 Laboratory Results
+    - 2.19 Mental Health and Substance Use Treatment
   - 3. How Information Gets In
     - 3.1 Bulk Import: Seeding the Record from a Full Medical Record Export
 - Part II: Control and Protection
@@ -64,7 +65,7 @@ This specification is organized in four parts. Part I (Sections 1 to 3) describe
 
 **Document history:**
 
-v0.26: The reproductive health boundary also holds ovarian dysfunction, the group of conditions that includes polycystic ovary syndrome, with the medications, procedures, and visits recorded for it. They file in the reproductive/ subfolder of 03-conditions, 04-medications, 07-procedures, and 08-encounters, behind the same boundary; Section 2 and Appendix C name it. No folder is added. An entry whose source gave it no date is now filed rather than left out, for seven kinds of entry: visits, conditions, medication orders, immunizations, procedures, allergies, and care teams. No date the source did not give is put on it: its event-time element is marked with FHIR's own statement that the date is not known, every view says "date not given" where its date would be, and it is never placed on a calendar, a trend, or an answer about a range of dates (Section 2.5). Its file is grouped in a folder named undated (Section 2.18), and the import's report counts these entries apart from the entries it leaves out (Section 3.1). Built on v0.25 of December 3, 2026.
+v0.26: The reproductive health boundary also holds ovarian dysfunction, the group of conditions that includes polycystic ovary syndrome, with the medications, procedures, and visits recorded for it. They file in the reproductive/ subfolder of 03-conditions, 04-medications, 07-procedures, and 08-encounters, behind the same boundary; Section 2 and Appendix C name it. An entry whose source gave it no date is now filed rather than left out, for seven kinds of entry: visits, conditions, medication orders, immunizations, procedures, allergies, and care teams. No date the source did not give is put on it: its event-time element is marked with FHIR's own statement that the date is not known, every view says "date not given" where its date would be, and it is never placed on a calendar, a trend, or an answer about a range of dates (Section 2.5). Its file is grouped in a folder named undated (Section 2.18), and the import's report counts these entries apart from the entries it leaves out (Section 3.1). Mental health and records from substance use disorder treatment programs each gain a boundary (new Section 2.19): folders 03-conditions, 04-medications, 07-procedures, and 08-encounters gain the subfolders mental-health/ and substance-use-treatment/; mental health is placed by ICD-10-CM F01 through F99 and a published list of other codes, a treatment program's record by the 42CFRPart2 security label (Section 4.3); one order decides an entry that fits more than one boundary; and a model reads either part only when the person turns it on by name for one conversation (Section 6). Section 2, Appendix B, and Appendix C state the rules. Built on v0.25 of December 3, 2026.
 
 v0.25: Folder 15-life-context also holds two kinds of content that clinics record as social history and that exports now carry: the status of tobacco, alcohol, and other substance use, and sexual orientation and gender identity. Both file behind the life context boundary (Section 2.7). A record from a substance use disorder treatment program still files in its domain folders behind the boundary federal law requires (Section 4.3). The folder's description in Section 2 and Appendix B widens to match, and Appendix C indexes alcohol use, drug use, gender identity, sexual orientation, smoking and tobacco use, and social history. Built on v0.24 of November 17, 2026.
 
@@ -158,15 +159,19 @@ health-record/
  02-care-team/ your doctors, clinics, providers, and the
  caregivers and family members on your team
  03-conditions/ diagnoses and allergies; dental kept separate;
- subfolder reproductive/
+ subfolders reproductive/, mental-health/,
+ substance-use-treatment/
  04-medications/ prescriptions; vitamins and supplements kept separate;
- subfolder reproductive/
+ subfolders reproductive/, mental-health/,
+ substance-use-treatment/
  05-immunizations/ vaccines
  06-results/ lab results, vitals, device readings, questionnaires;
  subfolders labs/, labs-reproductive/, vitals/,
  device-readings/, implanted-devices/ (devices in your body)
- 07-procedures/ surgeries and procedures; subfolder reproductive/
- 08-encounters/ visits and hospital stays; subfolder reproductive/
+ 07-procedures/ surgeries and procedures; subfolders reproductive/,
+ mental-health/, substance-use-treatment/
+ 08-encounters/ visits and hospital stays; subfolders reproductive/,
+ mental-health/, substance-use-treatment/
  09-documents/ original scans, photos, files, clinician notes
  10-care-plans/ treatment plans, goals, referrals, pending orders
  11-financial/ insurance claims and billing
@@ -191,6 +196,7 @@ Organizational choices that matter to the person who owns the record:
 
 - Categories you might want to share separately get their own folder. Vaccine records, reproductive health, behavioral health content, dental records, your journal, and your family’s history are kept structurally apart, so you can share one without exposing the others.
 - Reproductive health has one boundary across the record. Reproductive health labs file in 06-results/labs-reproductive, and reproductive health conditions, medications, procedures, and visits (pregnancy, contraception, fertility, ovarian dysfunction such as polycystic ovary syndrome, prenatal and postpartum care, and sexually transmitted infections) file in the reproductive/ subfolder of 03-conditions, 04-medications, 07-procedures, and 08-encounters. A permission that names reproductive health opens all five; no broad grant opens any of them. A conforming implementation MUST file these entries there by a deterministic rule over the entry's codes, and MUST NOT let an entry outside the boundary name an entry inside it by path.
+- Mental health has its own boundary, and so do records from substance use disorder treatment programs. Mental health conditions, medications, procedures, and visits file in the mental-health/ subfolder of 03-conditions, 04-medications, 07-procedures, and 08-encounters; a treatment program's records file in the substance-use-treatment/ subfolder of the same four folders, behind the boundary federal law requires (Section 4.3). Section 2.19 states the rules.
 - The inbox shows what is waiting. Anything sitting in 00-inbox has been captured (a photo of a visit summary, or a visit record a provider sent back after check-in) but not yet filed. You can see the system’s to-do list just by looking.
 - Originals are never thrown away. Folder 09 keeps every scan and photo permanently, so any entry in the record can always be checked against the document it came from. A conforming implementation MUST provide no operation that overwrites or deletes an original in folder 09 or a filed entry; a correction is a new entry (Section 2.5), and removal where the law or the person requires it is an administrative action recorded in the access history.
 - The record looks forward as well as back. Referrals that have been placed but not yet scheduled, and orders that are pending, live in 10-care-plans, so the question “what is supposed to happen next” always has an answer.
@@ -391,6 +397,23 @@ Where results come from, in the order they usually arrive: EHI exports and struc
 
 Extension names. Entries filed under this section carry custom FHIR fields (extensions) named under the base https://precisionhealthventures.com/fhir/StructureDefinition/, beside the record-time element of Section 2.5 (pshr-record-time). The seven names are: pshr-replaces (the entry a correction supersedes); pshr-source (the exact source of an entry: the preserved original, the device, or the person); pshr-extraction (the model, manifest, and configuration that read a value, present only when a model took part); pshr-read-class (whether a value was directly read, estimated, or computed); pshr-confidence (the reading confidence, present only when a model took part); pshr-needs-confirmation (set when a code was not resolved or the confidence fell below the implementation's threshold); and pshr-calculation (the name and version of the calculation that produced a computed value). These names are permanent: they appear in every entry written under them and are used as written by every conforming implementation.
 
+### 2.19 Mental Health and Substance Use Treatment
+
+Mental health care is among the most personal content a record holds, and records from a substance use disorder treatment program carry their own federal rules (Section 4.3). Each has its own boundary, with a subfolder named for it in 03-conditions, 04-medications, 07-procedures, and 08-encounters: mental-health/ for mental health, and substance-use-treatment/ for a treatment program's records. A permission that names mental health opens the four mental-health/ subfolders; no broad grant opens any of them, and a permission that names one boundary never opens another.
+
+Which entries file behind the mental health boundary. A conforming implementation MUST file a condition, medication, procedure, or visit behind the mental health boundary when it carries one of these codes, and only a code decides; a name or a free-text note never does:
+
+1. An ICD-10-CM code from F01 through F99 (Chapter 5, Mental, Behavioral and Neurodevelopmental disorders).
+2. A SNOMED CT or RxNorm code on the implementation's published, versioned list. The list names its source for every code.
+
+A condition is placed by its own code. A medication is placed by its medication code, by a coded reason, or by a condition it names as its reason. A visit is placed by its type, by a coded reason, or by a condition it names. A procedure is placed by its code, by a coded reason, or by a condition it names as its reason.
+
+Substance use. A disorder due to substance use (ICD-10-CM F10 through F19) recorded by an ordinary provider files behind the mental health boundary. Only a record that carries the 42 CFR Part 2 label (Section 4.3) files behind the substance use treatment boundary. The status of tobacco, alcohol, and other substance use that a clinic records as social history files in 15-life-context (Section 2.7).
+
+When an entry fits more than one boundary. The first of these wins: the 42 CFR Part 2 label; life context; reproductive health; mental health. An entry outside a boundary never names an entry inside it: when it is filed, a reference to such an entry, and a coded reason that would place it behind that boundary, are dropped from the entry outside. The preserved original is unchanged (Section 3.1).
+
+A model reads entries behind either boundary only when the person turns that part on by name (Section 6).
+
 ## 3. How Information Gets In
 
 New material arrives in the inbox from six kinds of source. First and most important, EHI exports: the complete medical record exports federal law entitles you to from every certified provider system, which are how a lifetime of history arrives at once (Section 3.1). Second, structured connections: standard FHIR feeds from provider systems, C-CDA documents, and the visit records that Health Tech Ecosystem providers return to you at check-out in the same format they accept. Third, photographed and scanned documents. Fourth, captured app screens. Fifth, direct device and service streams you have authorized, such as a glucose monitor, blood pressure cuff, or fitness wearable. Sixth, education and developmental support records from schools and related services, which arrive by document or by liaison correspondence and file to folder 18. And alongside all six, you can always simply enter a fact yourself, typed or dictated: a symptom, a home reading, a medication change. A person-entered fact files like any other capture, marked as entered by you, with you as its source.
@@ -450,7 +473,7 @@ Records contain errors, and you have the right to challenge them. When you dispu
 
 ### 4.3 Categories Protected by Law, Not Just by Choice
 
-Most sharing boundaries in this record exist because you drew them. A small number exist because federal law draws them for everyone. Records from substance use disorder treatment programs carry their own federal confidentiality rules (42 CFR Part 2) that are stricter than ordinary health privacy law, including limits on how such records can be redisclosed and used in legal proceedings. When content of that kind enters the record, the system recognizes it as a legally protected class automatically: it is held in its own boundary, excluded from every export by default, and shareable only through a permission that names it explicitly. You cannot accidentally include it in a broad grant. Separately, this design treats reproductive health information as a patient-controlled sensitive category by architecture, which matters because the federal rule that briefly gave such information special regulatory protection was largely vacated by a federal court in 2025. Where the law’s protection has receded, the structural boundary you control remains.
+Most sharing boundaries in this record exist because you drew them. A small number exist because federal law draws them for everyone. Records from substance use disorder treatment programs carry their own federal confidentiality rules (42 CFR Part 2) that are stricter than ordinary health privacy law, including limits on how such records can be redisclosed and used in legal proceedings. When content of that kind enters the record, the system recognizes it as a legally protected class automatically: it is held in its own boundary, excluded from every export by default, and shareable only through a permission that names it explicitly. You cannot accidentally include it in a broad grant. A record is a substance use disorder treatment record when its security labels (the FHIR element meta.security) carry the code 42CFRPart2 from the code system http://terminology.hl7.org/CodeSystem/v3-ActCode. A conforming implementation MUST file its condition, medication, procedure, and visit entries in the substance-use-treatment/ subfolder of their folder (Section 2.19). An entry of another kind from such a record, for which the implementation has no place behind the boundary, MUST NOT be filed: it is counted as law-pinned in the import's report (Section 3.1), and the preserved original keeps it. Separately, this design treats reproductive health information as a patient-controlled sensitive category by architecture, which matters because the federal rule that briefly gave such information special regulatory protection was largely vacated by a federal court in 2025. Where the law’s protection has receded, the structural boundary you control remains.
 
 Which classes the law pins depends on where the record is governed. The law-pinned set is not fixed in the architecture; it is a function of the record’s governing jurisdiction, applied automatically. United States records recognize the federal classes described above. A record governed elsewhere recognizes that jurisdiction’s protected categories instead (for example, the special categories of data under GDPR Article 9 in the European Union). And when a record moves between jurisdictions, it does not drop protections at the border: it carries the union of the prior and new jurisdictions’ pinned classes until the person, with the new rules in front of them, chooses to re-evaluate. Protection travels with the record and only ever ratchets down by the person’s recorded decision.
 
@@ -530,7 +553,7 @@ Nothing in this design depends on a particular AI product. The record is folders
 
 Every AI reaches the record through one boundary, which this specification calls the healthcare harness: the software layer that sits between any model and the record and enforces the record's rules regardless of which model is working. The harness hands a model its context (Section 6.1) scoped to the acting party's grant; it is the only path by which a model reads entries, through a query layer rather than the files themselves; it applies the permissions of Section 4 as routing, so a model never sees a category the grant does not name; it holds every write behind the approval gate and the trust record of Section 7; and it writes every action to the access history. Because the harness belongs to the record and not to the model, a person can bring whichever model they choose, from a small open-weight model on their own computer to a connected service, and the record is governed the same way. A conforming implementation MUST provide this boundary and MUST NOT offer any model a path around it. How an implementation builds the harness is not standardized; what it must enforce is. Section 6.2 defines the Precision Profile, the derived working picture of one person's health state that a model reasons over instead of the full record, and states the direction for learning across profiles under the person's authorization.
 
-A person asking a model about their own record is the acting party, and their grant is the whole record. Even so, entries behind a sharing boundary (Section 2) are left out of what the harness hands the model unless the person turns them on for that conversation. A conforming implementation MUST then show a warning that says where the question will be processed, MUST NOT hand any protected entry to the model until the person clears the warning, and MUST write the action to the access history. The choice lasts for that conversation only, and a saved conversation that draws on a protected entry is kept behind the same boundary as that entry.
+A person asking a model about their own record is the acting party, and their grant is the whole record. Even so, entries behind a sharing boundary (Section 2) are left out of what the harness hands the model unless the person turns them on for that conversation. A conforming implementation MUST then show a warning that says where the question will be processed, MUST NOT hand any protected entry to the model until the person clears the warning, and MUST write the action to the access history. The choice lasts for that conversation only, and a saved conversation that draws on a protected entry is kept behind the same boundary as that entry. Two parts are held back further. A conforming implementation MUST leave mental health entries and substance use treatment entries (Section 2.19) out of what the harness hands a model even when the person has turned protected entries on. Each is handed over only when the person turns that part on by name, for one conversation, and the access history MUST name each part turned on.
 
 ### 6.1 Context Files: How an AI Learns the Record
 
@@ -719,19 +742,19 @@ Post-quantum cryptography: encryption and signature algorithms designed to resis
 
 # Appendix B: The Record at a Glance
 
-The complete folder organization in one table. Every folder is described in Part I; the boundaries named here are detailed in Sections 2.7, 2.8, 2.15, 2.18, and 4.3.
+The complete folder organization in one table. Every folder is described in Part I; the boundaries named here are detailed in Sections 2.7, 2.8, 2.15, 2.18, 2.19, and 4.3.
 
 | Folder | What it holds |
 | :-: | :-: |
 | 00-inbox | Items captured but not yet filed; every new arrival lands here first |
 | 01-demographics | Who you are: identity, contact details, insurance identity |
 | 02-care-team | Your doctors, clinics, providers, and the people who care for you, each with a named role |
-| 03-conditions | Diagnoses and allergies; reproductive health conditions in subfolder reproductive (own boundary) |
-| 04-medications | Prescriptions, with vitamins and supplements kept separate; reproductive health medications in subfolder reproductive (own boundary) |
+| 03-conditions | Diagnoses and allergies; reproductive health conditions in subfolder reproductive (own boundary); mental health conditions in subfolder mental-health (own boundary); substance use disorder treatment program conditions in subfolder substance-use-treatment (law-pinned boundary) |
+| 04-medications | Prescriptions, with vitamins and supplements kept separate; reproductive health medications in subfolder reproductive (own boundary); mental health medications in subfolder mental-health (own boundary); substance use disorder treatment program medications in subfolder substance-use-treatment (law-pinned boundary) |
 | 05-immunizations | Vaccines |
 | 06-results | Lab results, vitals, device readings, functional status, questionnaires, and the Implanted Devices list, in subfolders labs, labs-reproductive (own boundary), vitals, device-readings, implanted-devices (Section 2.18) |
-| 07-procedures | Surgeries and procedures; reproductive health procedures in subfolder reproductive (own boundary) |
-| 08-encounters | Visits and hospital stays; reproductive health visits in subfolder reproductive (own boundary) |
+| 07-procedures | Surgeries and procedures; reproductive health procedures in subfolder reproductive (own boundary); mental health procedures in subfolder mental-health (own boundary); substance use disorder treatment program procedures in subfolder substance-use-treatment (law-pinned boundary) |
+| 08-encounters | Visits and hospital stays; reproductive health visits in subfolder reproductive (own boundary); mental health visits in subfolder mental-health (own boundary); substance use disorder treatment program visits in subfolder substance-use-treatment (law-pinned boundary) |
 | 09-documents | Original scans, photos, files, and clinician notes: the permanent evidence layer |
 | 10-care-plans | Treatment plans, goals, referrals, pending orders, what happens next |
 | 11-financial | Insurance claims, explanations of benefits, and billing |
@@ -813,6 +836,7 @@ An alphabetical guide to where common content lives in the record. Folder number
 - Meal logged in an app: 19-lifestyle (event, with its foods); when it annotates a clinical stream such as a glucose curve, the link is kept with that stream (Section 2.6).
 - Medication bottle label (photo): 09-documents (image); medication to 04-medications.
 - Medication, current or past: 04-medications.
+- Mental health condition, medication, procedure, or visit (ICD-10-CM F01 to F99, or a code on the implementation's published list): 03-conditions/mental-health, 04-medications/mental-health, 07-procedures/mental-health, or 08-encounters/mental-health, behind the mental health boundary (Section 2.19).
 - Microbiome test result: 16-omics.
 - Mindfulness or meditation session: 19-lifestyle.
 - Mobility equipment (wheelchair, walker): 06-results (functional status and device list).
@@ -841,7 +865,8 @@ An alphabetical guide to where common content lives in the record. Folder number
 - Smoking and tobacco use status: 15-life-context, behind its boundary (Section 2.7).
 - Social history (a clinic's entries about habits, identity, or social needs): 15-life-context, behind its boundary (Section 2.7).
 - Social needs screening (housing, food, transportation): 15-life-context, behind its boundary.
-- Substance use disorder treatment record: files in its normal domain folders but is held behind the legally required boundary (Section 4.3).
+- Substance use disorder diagnosis recorded by an ordinary provider (ICD-10-CM F10 to F19, not a treatment program record): the mental-health subfolder of its domain folder, behind the mental health boundary (Section 2.19).
+- Substance use disorder treatment record (labeled 42CFRPart2): the substance-use-treatment subfolder of 03-conditions, 04-medications, 07-procedures, or 08-encounters, held behind the legally required boundary (Sections 2.19 and 4.3).
 - Supplement or vitamin: 04-medications (kept separate from prescriptions).
 - Task or to-do (yours, a caregiver’s, or one the record proposed): 10-care-plans; done tasks stay, marked complete with the date and who marked them (Section 2.16).
 - Symptom you noticed: 12-journal (your words) or 06-results (person-entered fact).
