@@ -1,8 +1,8 @@
 # Person-Sovereign Health Record Architecture
 
-**Specification v0.25 (Public Release Candidate)**  
+**Specification v0.26 (Public Release Candidate)**  
 First implementation: SHIRLe Health / HealthDigits  
-Precision Health Ventures, December 3, 2026  
+Precision Health Ventures, December 12, 2026  
 License: CC BY 4.0 (specification text). Patent pending.
 
 ## Table of Contents
@@ -63,6 +63,8 @@ License: CC BY 4.0 (specification text). Patent pending.
 This specification is organized in four parts. Part I (Sections 1 to 3) describes the record itself: what it is, how it is organized, and how information gets into it, including the complete medical record exports (EHI exports) that federal law entitles every person to and that this architecture is built to receive. Part II (Sections 4 and 5) covers control and protection: who can see what, and how the record is protected wherever it lives. Part III (Sections 6 and 7) covers intelligence: how any AI can work with the record and what the AI is allowed to do on its own. Part IV (Sections 8 and 9) places the architecture in its program and federal context and names what is deliberately deferred. Appendices define terms, show the record at a glance, and index where things go.
 
 **Document history:**
+
+v0.26: The reproductive health boundary also holds ovarian dysfunction, the group of conditions that includes polycystic ovary syndrome, with the medications, procedures, and visits recorded for it. They file in the reproductive/ subfolder of 03-conditions, 04-medications, 07-procedures, and 08-encounters, behind the same boundary; Section 2 and Appendix C name it. No folder is added. Built on v0.25 of December 3, 2026.
 
 v0.25: Folder 15-life-context also holds two kinds of content that clinics record as social history and that exports now carry: the status of tobacco, alcohol, and other substance use, and sexual orientation and gender identity. Both file behind the life context boundary (Section 2.7). A record from a substance use disorder treatment program still files in its domain folders behind the boundary federal law requires (Section 4.3). The folder's description in Section 2 and Appendix B widens to match, and Appendix C indexes alcohol use, drug use, gender identity, sexual orientation, smoking and tobacco use, and social history. Built on v0.24 of November 17, 2026.
 
@@ -188,7 +190,7 @@ health-record/
 Organizational choices that matter to the person who owns the record:
 
 - Categories you might want to share separately get their own folder. Vaccine records, reproductive health, behavioral health content, dental records, your journal, and your family’s history are kept structurally apart, so you can share one without exposing the others.
-- Reproductive health has one boundary across the record. Reproductive health labs file in 06-results/labs-reproductive, and reproductive health conditions, medications, procedures, and visits (pregnancy, contraception, fertility, prenatal and postpartum care, and sexually transmitted infections) file in the reproductive/ subfolder of 03-conditions, 04-medications, 07-procedures, and 08-encounters. A permission that names reproductive health opens all five; no broad grant opens any of them. A conforming implementation MUST file these entries there by a deterministic rule over the entry's codes, and MUST NOT let an entry outside the boundary name an entry inside it by path.
+- Reproductive health has one boundary across the record. Reproductive health labs file in 06-results/labs-reproductive, and reproductive health conditions, medications, procedures, and visits (pregnancy, contraception, fertility, ovarian dysfunction such as polycystic ovary syndrome, prenatal and postpartum care, and sexually transmitted infections) file in the reproductive/ subfolder of 03-conditions, 04-medications, 07-procedures, and 08-encounters. A permission that names reproductive health opens all five; no broad grant opens any of them. A conforming implementation MUST file these entries there by a deterministic rule over the entry's codes, and MUST NOT let an entry outside the boundary name an entry inside it by path.
 - The inbox shows what is waiting. Anything sitting in 00-inbox has been captured (a photo of a visit summary, or a visit record a provider sent back after check-in) but not yet filed. You can see the system’s to-do list just by looking.
 - Originals are never thrown away. Folder 09 keeps every scan and photo permanently, so any entry in the record can always be checked against the document it came from. A conforming implementation MUST provide no operation that overwrites or deletes an original in folder 09 or a filed entry; a correction is a new entry (Section 2.5), and removal where the law or the person requires it is an administrative action recorded in the access history.
 - The record looks forward as well as back. Referrals that have been placed but not yet scheduled, and orders that are pending, live in 10-care-plans, so the question “what is supposed to happen next” always has an answer.
@@ -821,7 +823,7 @@ An alphabetical guide to where common content lives in the record. Folder number
 - Regenerative or experimental treatment: 07-procedures or 04-medications as applicable, full provenance even without a code (Section 3).
 - Rehabilitation or physical therapy log: 06-results; plan to 10-care-plans.
 - Reproductive health lab (pregnancy, fertility, STI screening): 06-results/labs-reproductive, behind its own sharing boundary (Section 2).
-- Reproductive health condition, medication, procedure, or visit (pregnancy, contraception, fertility, prenatal or postpartum care, STI): 03-conditions/reproductive, 04-medications/reproductive, 07-procedures/reproductive, or 08-encounters/reproductive, behind the same boundary as reproductive health labs (Section 2).
+- Reproductive health condition, medication, procedure, or visit (pregnancy, contraception, fertility, ovarian dysfunction such as polycystic ovary syndrome, prenatal or postpartum care, STI): 03-conditions/reproductive, 04-medications/reproductive, 07-procedures/reproductive, or 08-encounters/reproductive, behind the same boundary as reproductive health labs (Section 2).
 - Request for disclosure: not a filed document: recorded in the access history with its outcome; confers no access by itself and expires if unanswered (Section 5.5).
 - School liaison correspondence: 18-education-support.
 - School therapy plan and progress: 18-education-support.
