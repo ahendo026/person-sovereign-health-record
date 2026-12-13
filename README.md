@@ -12,7 +12,7 @@ The specification is `SPEC.md`. The document history is `CHANGELOG.md`. Release 
 - Intelligence: works with any AI, context files, and what the AI is allowed to do on its own under Earned Autonomy, including the rule that the AI never controls access and never changes the model serving a task on its own (Part III).
 - Context and boundaries: federal and international alignment, and what is deliberately deferred (Part IV).
 
-Sections 2.5, 2.18, 5.4, 5.5, 6, 6.1, and 2.17 use conformance language (MUST, SHOULD, MAY), as does the write-once rule in Section 2. Everything else is architecture in plain language.
+Sections 2.5, 2.7, 2.17, 2.18, 2.19, 3.1, 4.3, 5.4, 5.5, 6, 6.1, and 6.2 use conformance language (MUST, SHOULD, MAY), as do the write-once rule and the reproductive health filing rule in Section 2. Everything else is architecture in plain language.
 
 ## First implementation
 
