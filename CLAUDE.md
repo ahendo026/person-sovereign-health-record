@@ -22,3 +22,7 @@ Only the public specification and what supports it. Commercial and internal plan
 - SHIRLe Health is named only as the first implementation of this specification, never as a product being sold.
 - The specification speaks in a neutral voice. Where a section states testable obligations for implementers it says so and uses conformance language (MUST, SHOULD, MAY); elsewhere the text is descriptive.
 - References to another section name the section number and, where the title helps the reader, its title.
+
+## Evidence
+
+Every claim in a proposal or report is checked and names the check that showed it. What could not be checked is listed as Not verified, with the reason and the exact read-only check that would settle it. A read-only check precedes any delete, reset, or rotate on a live system. Items for A.R. to do are checked first and say what breaks if done wrong.
